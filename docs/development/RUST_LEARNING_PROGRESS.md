@@ -14,12 +14,12 @@
 
 - Program: 12 weeks × 5 days = 60 lessons
 - Current week: 1
-- Current lesson: Week 1, Day 1
-- Current topic: Основы Rust, Cargo и структура проекта
-- Current task: `cargo new`, поля `[package]`, `fn main` + `println!`, `cargo run`, `target/` (границы Дня 1)
-- Lesson status: `ACCEPTED` (техника 88/100, знания 86/100)
+- Current lesson: Week 1, Day 2
+- Current topic: Переменные — `let`, `mut`, `const`, shadowing
+- Current task: переменные для параметров торговой операции в `training/`; изучить `settings.rs`
+- Lesson status: `IN_PROGRESS`
 - Last accepted lesson: Week 1, Day 1 (2026-11-27)
-- Next allowed lesson: Week 1, Day 2
+- Next allowed lesson: Week 1, Day 2 (текущее)
 - Training started: yes (2026-11-26)
 
 > **Задание Дня 1 было выдано с нарушением §2.1 плана.**
@@ -588,6 +588,7 @@ edition = "2024"
 | Lesson | Branch | Commit | Status | Merged |
 | ------ | ------ | ------ | ------ | ------ |
 | 01-01  | `lesson/01-01-cargo-setup` | `71109b2` | ACCEPTED | yes (2026-11-27) |
+| 01-02  | `lesson/01-02-variables` | — | IN_PROGRESS | no |
 
 ## Session Log
 
@@ -604,8 +605,9 @@ edition = "2024"
 | 2026-11-27 | Курсант указал на нарушение границ занятия | Проверено: workspace и `Cargo.lock` — Неделя 5, `env!` вне программы. Задание аннулировано, оценки отозваны |
 | 2026-11-27 | Задание переоформлено, создан `training/hello-cargo` | Technical Assessment 88/100 — пройден |
 | 2026-11-27 | Learning Assessment: попытка 1 → пересдача | 79 → 86/100, порог 80 достигнут. Занятие `ACCEPTED` |
+| 2026-11-27 | Выдано Week 1, Day 2 | Ветка `lesson/01-02-variables`, статус `IN_PROGRESS` |
 
 ## Next Action
 
-Week 1, Day 1 принят. Слить `lesson/01-01-cargo-setup` в `main` и выдать
-Week 1, Day 2 (`let`, `mut`, `const`, shadowing) по команде пользователя.
+Ждать выполнения Week 1, Day 2 в ветке `lesson/01-02-variables`,
+затем Technical Assessment.
