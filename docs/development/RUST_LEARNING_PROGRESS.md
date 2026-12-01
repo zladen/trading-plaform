@@ -17,7 +17,7 @@
 - Current lesson: Week 1, Day 2
 - Current topic: Переменные — `let`, `mut`, `const`, shadowing
 - Current task: переменные для параметров торговой операции в `training/`; изучить `settings.rs`
-- Lesson status: `IN_PROGRESS`
+- Lesson status: `TECHNICAL_REWORK`
 - Last accepted lesson: Week 1, Day 1 (2026-11-27)
 - Next allowed lesson: Week 1, Day 2 (текущее)
 - Training started: yes (2026-11-26)
@@ -50,19 +50,18 @@
 
 ## Current Weak Topics
 
-- Git не перестаёт отслеживать файл после добавления его в `.gitignore` —
-  требуется `git rm --cached`.
-- Артефакты сборки не должны попадать в Git; собирать нужно в `target/`, а не
-  рядом с исходниками.
-- `cargo fmt --all` из корня не форматирует исключённый `training/`, поэтому
-  форматирование упражнения надо проверять изнутри его каталога.
-- Задание требует конкретного объёма вывода — две строки, а не одна.
+- **Shadowing:** перекрытие требует **того же** имени. `_entry_price` и
+  `entry_price` — разные переменные; подчёркивание гасит предупреждение, но
+  затенения не создаёт.
+- `cargo fmt` в пакете запускать обязательно; из корня он пакет не видит.
+- Не менять продуктовые файлы, если задание этого не просит.
+- Git не перестаёт отслеживать файл после добавления его в `.gitignore`.
+- `cargo fmt --all` из корня не форматирует исключённый `training/`.
 
 ## Topics To Repeat
 
-- Структура `Cargo.toml`: `[package]`, `edition`, `rust-version`, `[workspace]`,
-  `exclude`.
-- Разница между версией тулчейна, компилятора, пакета и MSRV.
+- Shadowing vs `mut`: новая переменная против изменения существующей.
+- Размер целочисленных типов (`u8` ≤ 255) — День 3.
 - Как `.gitignore` взаимодействует с индексом Git.
 
 ## Completed Lessons
@@ -72,6 +71,95 @@
 | 1    | 1   | Основы Rust, Cargo и структура проекта | 88/100 | 86/100 | ACCEPTED |
 
 ## Assessment History
+
+### 2026-12-01 — Week 1, Day 2 — Technical Assessment, попытка 1
+
+**Статус:** `TECHNICAL_REWORK`
+
+**Technical Assessment: 67/100** (порог 85)
+
+Критерий «Тесты» неприменим: тесты в программе начинаются на Неделе 5, пятница.
+Вес перераспределён (база 85, множитель 100/85).
+
+| Критерий              | Баллы (база) | Итог |
+| --------------------- | -----------: | ---: |
+| Требования            |        17/25 |   20 |
+| Корректность          |        14/20 |   16 |
+| Архитектура           |        11/15 |   13 |
+| Ошибки и безопасность |         8/10 |    9 |
+| Качество кода         |         3/10 |    4 |
+| Тесты                 |      неприм. |    — |
+| Регрессии             |         4/5  |    5 |
+| **Итого**             |      **57/85** | **67** |
+
+**Проверенные файлы:** `training/trade-params/Cargo.toml`,
+`training/trade-params/src/main.rs`, `training/trade-params/.gitignore`,
+`training/trade-params/Cargo.lock`, корневой `Cargo.toml`.
+
+**Выполненные команды:**
+
+| Команда | Результат |
+| --- | --- |
+| `cargo build` в пакете | PASS, без предупреждений |
+| `cargo run` в пакете | `10, 500, 150, 1` |
+| `cargo fmt -- --check` в пакете | **FAIL**, exit=1 — отступы табами |
+| `cargo clippy --all-targets -- -D warnings` в пакете | **FAIL** — `assign_op_pattern` |
+| `cargo fmt --all -- --check` | PASS (пакет вне workspace) |
+| `cargo clippy --workspace ... -D warnings` | PASS |
+| `cargo test --workspace` | 115 тестов, 0 падений |
+| `cargo metadata --no-deps` | `training` не в members |
+| `git diff main..HEAD -- Cargo.lock` | пусто |
+
+**Выполнено верно:**
+
+- пакет создан через `cargo new`, `edition = "2024"` на месте;
+- `const MIN_POSITION_SIZE: u32 = 10;` — тип указан, имя заглавными;
+- `let position_size`, `let mut trade_counter` с инкрементом;
+- `println!` выводит все значения;
+- пакет вне workspace, `members` продукта не пополнился;
+- продукт не сломан, 115 тестов зелёные.
+
+**Найденные проблемы:**
+
+1. **Shadowing фактически не выполнен — критично для задания.**
+   `let _entry_price = 100;` и `let entry_price = 150;` — это **две разные
+   переменные** с разными именами. Затенения не произошло: проверено, обе
+   существуют одновременно и печатаются (`_entry_price=100, entry_price=150`).
+   Комментарий `// затенение` не соответствует коду. Подчёркивание в начале
+   скрывает предупреждение о неиспользуемой переменной — то есть обошло симптом,
+   а не решило задачу.
+
+2. **`cargo fmt` не выполнен.** Требование задания «`cargo fmt` перед сдачей»
+   не соблюдено: весь файл с отступами табами, `check` падает (exit=1).
+
+3. **Clippy: `assign_op_pattern`.** `trade_counter = trade_counter + 1;`
+   clippy требует `trade_counter += 1;`. Отмечено как замечание, а не как
+   пробел в знаниях: оператор `+=` в программе не изучался (День 4 — `match`,
+   `loop`; составные присваивания не выделены отдельно).
+
+4. **Правка продуктового файла вне задания.** В корневом `Cargo.toml` убрана
+   запятая после `"crates/storage"` в `members`, при этом в `default-members`
+   она осталась. Функционально безвредно, форматирование workspace проходит, но
+   это несвязанное изменение продукта и нарушение принципа минимальной правки.
+
+5. **Типы выбраны вручную вперёд программы.** `position_size: u16`,
+   `_entry_price: u8`, `entry_price: u8`. Типы — День 3. Само по себе не ошибка,
+   но `u8` вмещает максимум 255: цена 42000 даст
+   `error: literal out of range for u8` (проверено). Тема поднимется завтра.
+
+6. **`const` объявлен внутри `fn main`.** Легально (проверено), но в проекте
+   константы модульные — `settings.rs:261`. Стилистическое замечание.
+
+7. **`rust-version = "1.97"` в манифесте пакета** — наследие аннулированного
+   упражнения Недели 5, для Дня 2 не нужно.
+
+8. **`.gitignore` содержит `/src/main`** — снова наследие, для этого пакета лишнее.
+
+**План исправлений:** убрать `_` и сделать настоящее затенение тем же именем;
+прогнать `cargo fmt`; вернуть запятую в `members` корневого `Cargo.toml`;
+заменить `trade_counter = trade_counter + 1` на `+=` (объяснить отдельно).
+
+**Learning Assessment:** не проводился — техника не принята.
 
 ### 2026-11-27 — Week 1, Day 1 — Learning Assessment, пересдача
 
@@ -588,7 +676,7 @@ edition = "2024"
 | Lesson | Branch | Commit | Status | Merged |
 | ------ | ------ | ------ | ------ | ------ |
 | 01-01  | `lesson/01-01-cargo-setup` | `71109b2` | ACCEPTED | yes (2026-11-27) |
-| 01-02  | `lesson/01-02-variables` | — | IN_PROGRESS | no |
+| 01-02  | `lesson/01-02-variables` | `9c14a20` | TECHNICAL_REWORK | no |
 
 ## Session Log
 
@@ -606,8 +694,10 @@ edition = "2024"
 | 2026-11-27 | Задание переоформлено, создан `training/hello-cargo` | Technical Assessment 88/100 — пройден |
 | 2026-11-27 | Learning Assessment: попытка 1 → пересдача | 79 → 86/100, порог 80 достигнут. Занятие `ACCEPTED` |
 | 2026-11-27 | Выдано Week 1, Day 2 | Ветка `lesson/01-02-variables`, статус `IN_PROGRESS` |
+| 2026-12-01 | Technical Assessment Дня 2 | 67/100 — `TECHNICAL_REWORK`: shadowing не выполнен, fmt не прогнан |
 
 ## Next Action
 
-Ждать выполнения Week 1, Day 2 в ветке `lesson/01-02-variables`,
-затем Technical Assessment.
+Исправить в ветке `lesson/01-02-variables`: настоящее затенение тем же именем,
+`cargo fmt`, вернуть запятую в `members`, заменить на `+=`. Затем повторный
+Technical Assessment. Learning Assessment — только после порога 85.
