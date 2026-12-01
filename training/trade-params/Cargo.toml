@@ -1,0 +1,5 @@
+[package]
+name = "trade-params"
+version = "0.1.0"
+rust-version = "1.97"
+edition = "2024"

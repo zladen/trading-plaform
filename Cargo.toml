@@ -6,7 +6,7 @@ members = [
     "crates/application",
     "crates/domain",
     "crates/shared",
-    "crates/storage",
+    "crates/storage"
 ]
 default-members = [
     "apps/backend",
