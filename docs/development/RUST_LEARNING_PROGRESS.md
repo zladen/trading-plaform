@@ -17,6 +17,7 @@
 - Current lesson: Week 1, Day 3
 - Current topic: Типы данных — `String`, `&str`, числовые типы
 - Current task: `training/trade-types` — преобразование и проверка торговых значений
+- Lesson file: [`lessons/week-01/day-03-types.md`](./lessons/week-01/day-03-types.md)
 - Lesson status: `IN_PROGRESS`
 - Last accepted lesson: Week 1, Day 2 (2026-12-01)
 - Next allowed lesson: Week 1, Day 3 (текущее)
