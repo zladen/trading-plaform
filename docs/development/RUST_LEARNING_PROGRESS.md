@@ -14,12 +14,12 @@
 
 - Program: 12 weeks × 5 days = 60 lessons
 - Current week: 1
-- Current lesson: Week 1, Day 2 — завершено
-- Current topic: Переменные — `let`, `mut`, `const`, shadowing
-- Current task: выполнено в `training/trade-params`; `settings.rs` — проекта
-- Lesson status: `ACCEPTED` (техника 89/100, знания 84/100)
+- Current lesson: Week 1, Day 3
+- Current topic: Типы данных — `String`, `&str`, числовые типы
+- Current task: `training/trade-types` — преобразование и проверка торговых значений
+- Lesson status: `IN_PROGRESS`
 - Last accepted lesson: Week 1, Day 2 (2026-12-01)
-- Next allowed lesson: Week 1, Day 3 (типы данных, `String`, `&str`)
+- Next allowed lesson: Week 1, Day 3 (текущее)
 - Training started: yes (2026-11-26)
 
 > **Задание Дня 1 было выдано с нарушением §2.1 плана.**
@@ -42,8 +42,8 @@
 
 ## Active Assessment
 
-- Technical Assessment: 89/100 — пройден (порог 85, День 2)
-- Learning Assessment: 84/100 — пройден (порог 80, пересдача; попытка 1 — 78)
+- Technical Assessment: — (День 3 не проверялся)
+- Learning Assessment: — (День 3 не проверялся)
 
 Оценки выставляются только по факту выполненной проверки. Отсутствие значения
 означает, что проверка ещё не запускалась, а не нулевой балл.
@@ -982,7 +982,8 @@ edition = "2024"
 | Lesson | Branch | Commit | Status | Merged |
 | ------ | ------ | ------ | ------ | ------ |
 | 01-01  | `lesson/01-01-cargo-setup` | `71109b2` | ACCEPTED | yes (2026-11-27) |
-| 01-02  | `lesson/01-02-variables` | `cf0abec` | ACCEPTED | no |
+| 01-02  | `lesson/01-02-variables` | `cf0abec` | ACCEPTED | yes (2026-12-01) |
+| 01-03  | `lesson/01-03-types` | — | IN_PROGRESS | no |
 
 ## Session Log
 
@@ -1005,9 +1006,10 @@ edition = "2024"
 | 2026-12-01 | Technical Assessment Дня 2, попытка 2 | 89/100 — техника пройдена |
 | 2026-12-01 | Learning Assessment Дня 2 (A–D) | 78/100 — `LEARNING_REWORK`: не отвечен вопрос о последствиях дефекта |
 | 2026-12-01 | Пересдача знаний Дня 2 | 84/100 — занятие `ACCEPTED` |
+| 2026-12-01 | Ветка `lesson/01-02-variables` слита в `main` | Коммит `181f6c2`, CI зелёный по всем 4 job |
+| 2026-12-03 | Выдано Week 1, Day 3 | Ветка `lesson/01-03-types`, статус `IN_PROGRESS` |
 
 ## Next Action
 
-Week 1, Day 2 принят: техника 89/100, знания 84/100, статус `ACCEPTED`.
-Слить `lesson/01-02-variables` в `main` и выдать Week 1, Day 3 (типы данных,
-`String`, `&str`, числовые типы) по команде пользователя.
+Ждать выполнения Week 1, Day 3 в ветке `lesson/01-03-types`, затем Technical
+Assessment. Учебная проверка — только после порога 85.
