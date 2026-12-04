@@ -14,13 +14,13 @@
 
 - Program: 12 weeks × 5 days = 60 lessons
 - Current week: 1
-- Current lesson: Week 1, Day 3 — завершено
-- Current topic: Типы данных — `String`, `&str`, числовые типы
-- Current task: выполнено в `training/trade-types`; Часть 3 — чтение `settings.rs`
-- Lesson file: [`lessons/week-01/day-03-types.md`](./lessons/week-01/day-03-types.md)
-- Lesson status: `ACCEPTED` (техника 89/100, знания 82/100)
+- Current lesson: Week 1, Day 4
+- Current topic: Управляющие конструкции — `if`, `match`, циклы
+- Current task: `training/trade-flow` — проверка торговых условий
+- Lesson file: [`lessons/week-01/day-04-control-flow.md`](./lessons/week-01/day-04-control-flow.md)
+- Lesson status: `IN_PROGRESS`
 - Last accepted lesson: Week 1, Day 3 (2026-12-04)
-- Next allowed lesson: Week 1, Day 4 (`if`, `else`, `match`, `loop`)
+- Next allowed lesson: Week 1, Day 4 (текущее)
 - Training started: yes (2026-11-26)
 
 > **Задание Дня 1 было выдано с нарушением §2.1 плана.**
@@ -43,8 +43,8 @@
 
 ## Active Assessment
 
-- Technical Assessment: 89/100 — пройден (порог 85)
-- Learning Assessment: 82/100 — пройден (порог 80)
+- Technical Assessment: — (День 4 не проверялся)
+- Learning Assessment: — (День 4 не проверялся)
 
 Оценки выставляются только по факту выполненной проверки. Отсутствие значения
 означает, что проверка ещё не запускалась, а не нулевой балл.
@@ -1191,7 +1191,8 @@ edition = "2024"
 | ------ | ------ | ------ | ------ | ------ |
 | 01-01  | `lesson/01-01-cargo-setup` | `71109b2` | ACCEPTED | yes (2026-11-27) |
 | 01-02  | `lesson/01-02-variables` | `cf0abec` | ACCEPTED | yes (2026-12-01) |
-| 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | no |
+| 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | yes (2026-12-04) |
+| 01-04  | `lesson/01-04-control-flow` | — | IN_PROGRESS | no |
 
 ## Session Log
 
@@ -1218,9 +1219,11 @@ edition = "2024"
 | 2026-12-03 | Выдано Week 1, Day 3 | Ветка `lesson/01-03-types`, статус `IN_PROGRESS` |
 | 2026-12-04 | Technical Assessment Дня 3 | 89/100 — пройден; `cargo fmt` выполнен до сдачи |
 | 2026-12-04 | Learning Assessment Дня 3 | 82/100 — занятие `ACCEPTED` |
+| 2026-12-04 | Ветка `lesson/01-03-types` слита в `main` | Коммит `f110a0d`, CI зелёный по всем 4 job |
+| 2026-12-04 | Поля для ответов перенесены в файл задания | Правило добавлено в §5 плана, отдельный файл ответов удалён |
+| 2026-12-04 | Выдано Week 1, Day 4 | Ветка `lesson/01-04-control-flow`, статус `IN_PROGRESS` |
 
 ## Next Action
 
-Week 1, Day 3 принят: техника 89/100, знания 82/100, статус `ACCEPTED`.
-Слить `lesson/01-03-types` в `main` и выдать Week 1, Day 4 (`if`, `else`,
-`match`, `loop`) по команде пользователя.
+Ждать выполнения Week 1, Day 4 в ветке `lesson/01-04-control-flow`, затем
+Technical Assessment. Учебная проверка — только после порога 85.
