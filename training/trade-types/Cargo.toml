@@ -1,0 +1,4 @@
+[package]
+name = "trade-types"
+rust-version = "1.97"
+edition = "2024"
