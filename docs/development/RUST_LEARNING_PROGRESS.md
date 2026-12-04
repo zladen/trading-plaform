@@ -192,7 +192,8 @@ const ZERO - 1   → error: this arithmetic operation will overflow
 **Проверенные файлы:** `training/trade-types/Cargo.toml`,
 `training/trade-types/src/main.rs`, `training/trade-types/.gitignore`,
 `training/trade-types/Cargo.lock`, корневой `Cargo.toml`,
-`docs/development/lessons/week-01/day-03-types-answers.md`.
+`docs/development/lessons/week-01/day-03-types.md` (ответы вписаны в файл
+задания).
 
 **Выполненные команды:**
 
