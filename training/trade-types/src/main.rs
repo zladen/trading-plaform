@@ -16,7 +16,7 @@ fn main() {
     const MIN_NOTIONAL: u64 = 100;
 
     let profitable = net_pnl > 0;
-    let large_enough = notional > MIN_NOTIONAL;
+    let large_enough = notional >= MIN_NOTIONAL;
     println!("pnl {net_pnl}, profitable {profitable} large enough {large_enough}");
 
     let summary = symbol;
