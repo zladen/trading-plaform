@@ -22,7 +22,7 @@ fn main() {
     println!("{}", codes);
 
     for i in 1..=5 {
-        print!("{} ", i);
+        println!("{} ", i);
     }
 
     let mut attempts = 0;
@@ -30,7 +30,7 @@ fn main() {
     while attempts < 3 {
         attempts += 1;
     }
-    print!("attempts {attempts} ");
+    println!("attempts {attempts} ");
 
     let mut number = 0;
 
@@ -42,5 +42,4 @@ fn main() {
         }
     };
     println!("first multiple {result}");
-
 }
