@@ -1533,7 +1533,7 @@ edition = "2024"
 | 01-01  | `lesson/01-01-cargo-setup` | `71109b2` | ACCEPTED | yes (2026-11-27) |
 | 01-02  | `lesson/01-02-variables` | `cf0abec` | ACCEPTED | yes (2026-12-01) |
 | 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | yes (2026-12-04) |
-| 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | ACCEPTED | да |
+| 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | ACCEPTED | yes (2026-12-05) |
 
 ## Session Log
 
@@ -1567,6 +1567,7 @@ edition = "2024"
 | 2026-12-05 | Technical Assessment Дня 4, попытка 2 | 89/100, но `TECHNICAL_REWORK`: пункт 7 так и не добавлен в `trade-flow`, граница не проверена |
 | 2026-12-05 | Technical Assessment Дня 4, попытка 3 | 95/100 — техника принята |
 | 2026-12-05 | Learning Assessment Дня 4 | 89/100 — `ACCEPTED` |
+| 2026-12-05 | Слияние Дня 4 в `main` | `0d67333`, CI: 4 job'а зелёные |
 
 ## Next Action
 
