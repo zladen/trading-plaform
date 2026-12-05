@@ -18,7 +18,7 @@
 - Current topic: Управляющие конструкции — `if`, `match`, циклы
 - Current task: `training/trade-flow` — проверка торговых условий
 - Lesson file: [`lessons/week-01/day-04-control-flow.md`](./lessons/week-01/day-04-control-flow.md)
-- Lesson status: `IN_PROGRESS`
+- Lesson status: `TECHNICAL_REWORK`
 - Last accepted lesson: Week 1, Day 3 (2026-12-04)
 - Next allowed lesson: Week 1, Day 4 (текущее)
 - Training started: yes (2026-11-26)
@@ -43,8 +43,8 @@
 
 ## Active Assessment
 
-- Technical Assessment: — (День 4 не проверялся)
-- Learning Assessment: — (День 4 не проверялся)
+- Technical Assessment: 76/100 — `TECHNICAL_REWORK` (порог 85)
+- Learning Assessment: — (не проводилась: техника не принята)
 
 Оценки выставляются только по факту выполненной проверки. Отсутствие значения
 означает, что проверка ещё не запускалась, а не нулевой балл.
@@ -84,6 +84,100 @@
 | 1    | 3   | Типы данных: `String`, `&str`, числовые типы | 89/100 | 82/100 | ACCEPTED |
 
 ## Assessment History
+
+### 2026-12-05 — Week 1, Day 4 — Technical Assessment, попытка 1
+
+**Статус:** `TECHNICAL_REWORK`
+
+**Technical Assessment: 76/100** (порог 85)
+
+«Тесты» неприменимы (Неделя 5), вес перераспределён (база 85, множитель 100/85).
+
+| Критерий              | Баллы (база) | Итог |
+| --------------------- | -----------: | ---: |
+| Требования            |        20/25 |   24 |
+| Корректность          |        16/20 |   19 |
+| Архитектура           |        13/15 |   15 |
+| Ошибки и безопасность |         7/10 |    8 |
+| Качество кода         |         4/10 |    5 |
+| Тесты                 |      неприм. |    — |
+| Регрессии             |         5/5  |    6 |
+| **Итого**             |      **65/85** | **76** |
+
+**Проверенные файлы:** `training/trade-flow/Cargo.toml`,
+`training/trade-flow/src/main.rs`, `training/trade-flow/.gitignore`,
+`training/trade-flow/Cargo.lock`, корневой `Cargo.toml`,
+`docs/development/lessons/week-01/day-04-control-flow.md`.
+
+**Выполненные команды:**
+
+| Команда | Результат |
+| --- | --- |
+| `cargo build` в пакете | PASS, без предупреждений |
+| `cargo run` в пакете | `size 10` / `buy` / `ok` / `1 2 3 4 5 attempts 3 first multiple 7` |
+| `cargo fmt -- --check` в пакете | **FAIL, exit=1** — пустая строка перед закрывающей `}` |
+| `cargo clippy --all-targets -- -D warnings` в пакете | PASS |
+| `cargo fmt --all -- --check` | PASS (пакет вне workspace) |
+| `cargo clippy --workspace ... -D warnings` | PASS |
+| `cargo test --workspace` | 115 тестов, 0 падений |
+| `cargo metadata --no-deps` | `training` не в members |
+| `git diff main..HEAD -- Cargo.toml Cargo.lock apps crates` | пусто |
+
+**Выполнено верно (пункты 1–6):**
+
+- `if` как выражение: `let size = if price >= MIN_PRICE { 100 } else { 10 };`
+  даёт `10` — верно;
+- `match` по `char` с веткой `_` — `buy`;
+- `match` по числу с `_` — `ok`;
+- `for i in 1..=5` — числа 1 2 3 4 5 включительно, граница понята;
+- `while attempts < 3` — итог `3`;
+- `loop` с `break number` — первое кратное семи равно `7`;
+- `match` возвращает значение и присваивается в `let` — приём освоен;
+- продукт не тронут, 115 тестов зелёные.
+
+**Найденные проблемы:**
+
+1. **Пункт 7 не выполнен вообще — критично.** Задание прямо требовало повторить
+   дефект Дня 3:
+
+   ```rust
+   let notional: u64 = 100;
+   const MIN_NOTIONAL: u64 = 100;
+   let allowed = notional >= MIN_NOTIONAL;
+   ```
+
+   В коде нет ни `notional`, ни `MIN_NOTIONAL`, ни флага `allowed` (проверено
+   `grep`). Это единственный пункт, который был помечен как повтор ранее
+   допущенной ошибки, и он пропущен. При этом `if price >= MIN_PRICE` в пункте 1
+   написан с `>=` верно — то есть правило понято, но проверка границы не
+   выполнена.
+
+2. **`cargo fmt` снова не выполнен.** `check` падает: пустая строка перед
+   закрывающей `}` в конце `fn main`. Четвёртый случай подряд (Дни 2, 2, 3 — и
+   снова День 4). На Дне 3 было выполнено с первого раза, здесь — нет.
+
+3. **Вывод слит в одну строку.** `print!` вместо `println!` для `for` и `while`
+   привёл к `1 2 3 4 5 attempts 3 first multiple 7`. «Ожидаемый результат»
+   требовал семь отдельных строк. Значения верные, форма — нет.
+
+4. **Манифест без изменений с прошлых занятий:** `rust-version = "1.97"` и
+   `/src/main` в `.gitignore` — наследие Недели 5. Здесь хотя бы есть `version`.
+
+**План исправлений:**
+
+1. Добавить пункт 7 — на границе `notional == MIN_NOTIONAL` флаг обязан быть
+   `true`.
+2. `cd training/trade-flow && cargo fmt`.
+3. `println!` вместо `print!` для `for` и `while`, чтобы каждая группа значений
+   была на своей строке.
+
+**Learning Assessment: не проводился.** Техника ниже порога (§6.1).
+
+Содержательная оценка ответов (вне формального зачёта, для подготовки к
+пересдаче): теория сильная — 5 вопросов из 5 по существу верны, включая
+различие `loop`/`while` с возвратом значения; три проектных вопроса отвечены
+верно, вопрос про `match` без `_` — с точным предсказанием ошибки компилятора.
+Формальную учебную оценку выставлю после исправления техники.
 
 ### 2026-12-04 — Week 1, Day 3 — Learning Assessment, итог
 
@@ -1192,7 +1286,7 @@ edition = "2024"
 | 01-01  | `lesson/01-01-cargo-setup` | `71109b2` | ACCEPTED | yes (2026-11-27) |
 | 01-02  | `lesson/01-02-variables` | `cf0abec` | ACCEPTED | yes (2026-12-01) |
 | 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | yes (2026-12-04) |
-| 01-04  | `lesson/01-04-control-flow` | — | IN_PROGRESS | no |
+| 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | TECHNICAL_REWORK | no |
 
 ## Session Log
 
@@ -1222,6 +1316,7 @@ edition = "2024"
 | 2026-12-04 | Ветка `lesson/01-03-types` слита в `main` | Коммит `f110a0d`, CI зелёный по всем 4 job |
 | 2026-12-04 | Поля для ответов перенесены в файл задания | Правило добавлено в §5 плана, отдельный файл ответов удалён |
 | 2026-12-04 | Выдано Week 1, Day 4 | Ветка `lesson/01-04-control-flow`, статус `IN_PROGRESS` |
+| 2026-12-05 | Technical Assessment Дня 4, попытка 1 | 76/100 — `TECHNICAL_REWORK`: пункт 7 пропущен, fmt не прогнан |
 
 ## Next Action
 
