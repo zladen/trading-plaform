@@ -42,4 +42,9 @@ fn main() {
         }
     };
     println!("first multiple {result}");
+
+    let notional: u64 = 100;
+    const MIN_NOTIONAL: u64 = 100;
+    let allowed = notional >= MIN_NOTIONAL;
+    println!("allowed {allowed}");
 }

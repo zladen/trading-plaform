@@ -18,7 +18,7 @@
 - Current topic: Управляющие конструкции — `if`, `match`, циклы
 - Current task: `training/trade-flow` — проверка торговых условий
 - Lesson file: [`lessons/week-01/day-04-control-flow.md`](./lessons/week-01/day-04-control-flow.md)
-- Lesson status: `TECHNICAL_REWORK`
+- Lesson status: `LEARNING_REVIEW`
 - Last accepted lesson: Week 1, Day 3 (2026-12-04)
 - Next allowed lesson: Week 1, Day 4 (текущее)
 - Training started: yes (2026-11-26)
@@ -43,9 +43,8 @@
 
 ## Active Assessment
 
-- Technical Assessment: 89/100 — `TECHNICAL_REWORK` (балл выше порога,
-  но не выполнено обязательное требование §3.2: пункт 7 отсутствует)
-- Learning Assessment: — (не проводилась: техника не принята)
+- Technical Assessment: 95/100 — принята (порог 85)
+- Learning Assessment: в процессе — `LEARNING_REVIEW`
 
 Оценки выставляются только по факту выполненной проверки. Отсутствие значения
 означает, что проверка ещё не запускалась, а не нулевой балл.
@@ -85,6 +84,52 @@
 | 1    | 3   | Типы данных: `String`, `&str`, числовые типы | 89/100 | 82/100 | ACCEPTED |
 
 ## Assessment History
+
+### 2026-12-05 — Week 1, Day 4 — Technical Assessment, попытка 3, итог
+
+**Статус:** `LEARNING_REVIEW` (техника принята)
+
+**Technical Assessment: 95/100** (порог 85)
+
+«Тесты» неприменимы (Неделя 5), вес перераспределён (база 85, множитель 100/85).
+
+| Критерий              | Баллы (база) | Итог |
+| --------------------- | -----------: | ---: |
+| Требования            |        24/25 |   28 |
+| Корректность          |        20/20 |   24 |
+| Архитектура           |        15/15 |   18 |
+| Ошибки и безопасность |         9/10 |   11 |
+| Качество кода         |         8/10 |    9 |
+| Тесты                 |      неприм. |    — |
+| Регрессии             |         5/5  |    6 |
+| **Итого**             |      **81/85** | **95** |
+
+**Выполненные команды (финальная проверка):**
+
+| Команда | Результат |
+| --- | --- |
+| `cargo fmt -- --check` в `trade-flow` | **PASS, exit=0** |
+| `cargo build` в `trade-flow` | PASS, без предупреждений |
+| `cargo clippy --all-targets -- -D warnings` в `trade-flow` | PASS |
+| `cargo run` в `trade-flow` | 8 значений, последнее `allowed true` |
+| `cargo fmt --all -- --check` | PASS, exit=0 |
+| `cargo clippy --workspace --all-targets --all-features -- -D warnings` | PASS |
+| `cargo test --workspace` | 115 тестов, 0 падений |
+| `git diff main..HEAD -- apps crates Cargo.toml Cargo.lock` | пусто |
+
+**Пункт 7 выполнен и проверен на границе.** В `trade-flow` добавлено
+`let notional: u64 = 100;` при `const MIN_NOTIONAL: u64 = 100;` — число **равно**
+порогу, то есть проверяется именно `==`, а не «заведомо больше». Печатается
+`allowed true`, значит `>=` работает на границе. Это тот случай, который
+маскировался в `trade-types`, где `notional` был `126_000`.
+
+**Что заняло три попытки:** `cargo fmt` (табы в новом блоке), `print!` вместо
+`println!`, и правка границы, попавшая в пакет Дня 3 вместо пакета Дня 4.
+Содержательных ошибок в логике не было ни в одной попытке.
+
+**Снижения:** `println!("{} ", i)` и `println!("attempts {attempts} ")` оставляют
+хвостовой пробел; стиль вывода смешан — часть строк через inline-захват, часть
+через `{}` с аргументом.
 
 ### 2026-12-05 — Week 1, Day 4 — Technical Assessment, попытка 2
 
@@ -1369,7 +1414,7 @@ edition = "2024"
 | 01-01  | `lesson/01-01-cargo-setup` | `71109b2` | ACCEPTED | yes (2026-11-27) |
 | 01-02  | `lesson/01-02-variables` | `cf0abec` | ACCEPTED | yes (2026-12-01) |
 | 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | yes (2026-12-04) |
-| 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | TECHNICAL_REWORK | no |
+| 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | LEARNING_REVIEW | no |
 
 ## Session Log
 
@@ -1401,6 +1446,7 @@ edition = "2024"
 | 2026-12-04 | Выдано Week 1, Day 4 | Ветка `lesson/01-04-control-flow`, статус `IN_PROGRESS` |
 | 2026-12-05 | Technical Assessment Дня 4, попытка 1 | 76/100 — `TECHNICAL_REWORK`: пункт 7 пропущен, fmt не прогнан |
 | 2026-12-05 | Technical Assessment Дня 4, попытка 2 | 89/100, но `TECHNICAL_REWORK`: пункт 7 так и не добавлен в `trade-flow`, граница не проверена |
+| 2026-12-05 | Technical Assessment Дня 4, попытка 3 | 95/100 — техника принята, `LEARNING_REVIEW` |
 
 ## Next Action
 
