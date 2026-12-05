@@ -47,4 +47,13 @@ fn main() {
     const MIN_NOTIONAL: u64 = 100;
     let allowed = notional >= MIN_NOTIONAL;
     println!("allowed {allowed}");
+
+    let mut count = 0;
+
+    for i in 1..=20 {
+        if i % 3 == 0 {
+            count += 1
+        }
+    }
+    println!("divisible by 3: {count}")
 }
