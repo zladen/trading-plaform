@@ -14,13 +14,13 @@
 
 - Program: 12 weeks × 5 days = 60 lessons
 - Current week: 1
-- Current lesson: Week 1, Day 4
-- Current topic: Управляющие конструкции — `if`, `match`, циклы
-- Current task: `training/trade-flow` — проверка торговых условий
-- Lesson file: [`lessons/week-01/day-04-control-flow.md`](./lessons/week-01/day-04-control-flow.md)
-- Lesson status: `ACCEPTED`
+- Current lesson: Week 1, Day 5
+- Current topic: Функции, параметры, возвращаемые значения
+- Current task: `training/trade-calc` — расчёт стоимости сделки и комиссии
+- Lesson file: [`lessons/week-01/day-05-functions.md`](./lessons/week-01/day-05-functions.md)
+- Lesson status: `IN_PROGRESS`
 - Last accepted lesson: Week 1, Day 4 (2026-12-05)
-- Next allowed lesson: Week 1, Day 5 (по запросу)
+- Next allowed lesson: Week 1, Day 5 (текущее)
 - Training started: yes (2026-11-26)
 
 > **Задание Дня 1 было выдано с нарушением §2.1 плана.**
@@ -43,8 +43,8 @@
 
 ## Active Assessment
 
-- Technical Assessment: 95/100 — принята (порог 85)
-- Learning Assessment: 89/100 — принята (порог 80)
+- Technical Assessment: — (День 5 не проверялся)
+- Learning Assessment: — (День 5 не проверялся)
 
 Оценки выставляются только по факту выполненной проверки. Отсутствие значения
 означает, что проверка ещё не запускалась, а не нулевой балл.
@@ -1534,6 +1534,7 @@ edition = "2024"
 | 01-02  | `lesson/01-02-variables` | `cf0abec` | ACCEPTED | yes (2026-12-01) |
 | 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | yes (2026-12-04) |
 | 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | ACCEPTED | yes (2026-12-05) |
+| 01-05  | `lesson/01-05-functions` | — | IN_PROGRESS | no |
 
 ## Session Log
 
@@ -1568,8 +1569,9 @@ edition = "2024"
 | 2026-12-05 | Technical Assessment Дня 4, попытка 3 | 95/100 — техника принята |
 | 2026-12-05 | Learning Assessment Дня 4 | 89/100 — `ACCEPTED` |
 | 2026-12-05 | Слияние Дня 4 в `main` | `0d67333`, CI: 4 job'а зелёные |
+| 2026-12-07 | Выдано Week 1, Day 5 | Ветка `lesson/01-05-functions`, статус `IN_PROGRESS` |
 
 ## Next Action
 
-Ждать выполнения Week 1, Day 4 в ветке `lesson/01-04-control-flow`, затем
+Ждать выполнения Week 1, Day 5 в ветке `lesson/01-05-functions`, затем
 Technical Assessment. Учебная проверка — только после порога 85.
