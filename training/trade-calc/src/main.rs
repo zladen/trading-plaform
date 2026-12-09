@@ -23,6 +23,9 @@ fn print_report(entry_price_cents: u64, exit_price_cents: u64, quantity: u64) {
     let net = net_pnl_cents(exit_total, entry_total);
     let class = classify(net);
     println!("net {net}, Class {class}");
+
+    let bps = fee_bps_for(entry_notional);
+    println!("bps {bps}")
 }
 
 // стоимость позиции
@@ -51,8 +54,12 @@ fn net_pnl_cents(exit_total: u64, entry_total: u64) -> i64 {
 
 fn classify(net: i64) -> char {
     match net {
-        n if n > 0 => return 'P',
-        n if n < 0 => return 'L',
+        n if n > 0 => 'P',
+        n if n < 0 => 'L',
         _ => 'F',
     }
+}
+
+fn fee_bps_for(notional_cents: u64) -> u64 {
+    if notional_cents >= 1_000_000 { 8 } else { 10 }
 }
