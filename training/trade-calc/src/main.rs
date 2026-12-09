@@ -5,27 +5,25 @@ fn main() {
     print_report(entry_price, 4_300_000, quantity);
     print_report(entry_price, 4_200_000, quantity);
     print_report(entry_price, 4_100_000, quantity);
+    print_report(1_000_000, 1_000_000, 1);
 }
-
-const FEE_BPS: u64 = 10;
 
 fn print_report(entry_price_cents: u64, exit_price_cents: u64, quantity: u64) {
     let entry_notional = notional_cents(entry_price_cents, quantity);
-    let entry_fee = fee_cents(entry_notional, FEE_BPS);
+    let bps = fee_bps_for(entry_notional);
+
+    let entry_fee = fee_cents(entry_notional, bps);
     let entry_total = total_cents(entry_notional, entry_fee);
     println!("entry fee {entry_fee}, total {entry_total}");
 
     let exit_notional = notional_cents(exit_price_cents, quantity);
-    let exit_fee = fee_cents(exit_notional, FEE_BPS);
+    let exit_fee = fee_cents(exit_notional, bps);
     let exit_total = total_cents(exit_notional, exit_fee);
     println!("exit fee {exit_fee}, total {exit_total}");
 
     let net = net_pnl_cents(exit_total, entry_total);
     let class = classify(net);
     println!("net {net}, Class {class}");
-
-    let bps = fee_bps_for(entry_notional);
-    println!("bps {bps}")
 }
 
 // стоимость позиции

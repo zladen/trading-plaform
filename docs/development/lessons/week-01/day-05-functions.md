@@ -526,7 +526,7 @@ fn positive(value: i32) -> i32 {
 
 <!-- Ответ: пиши здесь -->
 
-Будет ошибка, так как будет не соотвествовать тип. Поскольку тип выходных данный указан u64, а результат будет со знаком.
+Результат 12_312_300 - 12_612_600 не поместился бы в u64: u64 не хранит отрицательных чисел, а выход цены меньше входа даёт убыток в 300 300 центов
 
 **Б2.** В `fee_cents` порядок операций — умножение, затем деление. Почему нельзя
 поменять их местами? Приведи число, на котором разница видна.
@@ -576,21 +576,23 @@ print_report(1_000_000, 1_000_000, 1);
 ```rust
 // Ответ: вставь сюда функцию fee_bps_for и изменённый print_report
 fn fee_bps_for(notional_cents: u64) -> u64 {
-	if (notional_cents >= 1_000_000) {
-		return 8
+	if notional_cents >= 1_000_000 {
+		8
 	} else {
-		return 10
+		10
 	}
 }
 
 fn print_report(entry_price_cents: u64, exit_price_cents: u64, quantity: u64) {
     let entry_notional = notional_cents(entry_price_cents, quantity);
-    let entry_fee = fee_cents(entry_notional, FEE_BPS);
+	let bps = fee_bps_for(entry_notional);
+
+    let entry_fee = fee_cents(entry_notional, bps);
     let entry_total = total_cents(entry_notional, entry_fee);
     println!("entry fee {entry_fee}, total {entry_total}");
 
     let exit_notional = notional_cents(exit_price_cents, quantity);
-    let exit_fee = fee_cents(exit_notional, FEE_BPS);
+    let exit_fee = fee_cents(exit_notional, bps);
     let exit_total = total_cents(exit_notional, exit_fee);
     println!("exit fee {exit_fee}, total {exit_total}");
 
@@ -598,8 +600,6 @@ fn print_report(entry_price_cents: u64, exit_price_cents: u64, quantity: u64) {
     let class = classify(net);
     println!("net {net}, Class {class}");
 
-	let bps = fee_bps_for(entry_notional);
-	println!("{bps}")
 }
 ```
 
@@ -691,7 +691,11 @@ notional_cents * fee_bps / 10_000
 
 <!-- Ответ: пиши здесь -->
 
-Думаю первый дефект опаснее так как его сложнее заметить.
+Оба дефекта в таком виде ловит компилятор, так что до рантайма они не доходят и вреда не нанесут.
+
+Дефект 1. ; после notional_cents * fee_bps / 10_000 превращает тело функции в (), получается тот же E0308, что и в начале. Лечится удалением точки с запятой.
+
+Дефект 2. notional_cents(4_200_075) передаёт один аргумент вместо двух, это E0061 (this function takes 2 arguments but 1 argument was supplied). Нужно передать количество, например notional_cents(4_200_075, 3)
 
 #### Дефект 2 — ответы
 
@@ -717,7 +721,11 @@ println!("{}", notional_cents(4_200_075, 3););
 
 <!-- Ответ: пиши здесь -->
 
-Думаю первый дефект опаснее так как его сложнее заметить.
+Оба дефекта в таком виде ловит компилятор, так что до рантайма они не доходят и вреда не нанесут.
+
+Дефект 1. ; после notional_cents * fee_bps / 10_000 превращает тело функции в (), получается тот же E0308, что и в начале. Лечится удалением точки с запятой.
+
+Дефект 2. notional_cents(4_200_075) передаёт один аргумент вместо двух, это E0061 (this function takes 2 arguments but 1 argument was supplied). Нужно передать количество, например notional_cents(4_200_075, 3)
 
 ### Итог
 
