@@ -13,14 +13,14 @@
 ## Current Position
 
 - Program: 12 weeks × 5 days = 60 lessons
-- Current week: 1
-- Current lesson: Week 1, Day 5
-- Current topic: Функции, параметры, возвращаемые значения
-- Current task: `training/trade-calc` — расчёт стоимости сделки и комиссии
-- Lesson file: [`lessons/week-01/day-05-functions.md`](./lessons/week-01/day-05-functions.md)
-- Lesson status: `ACCEPTED`
+- Current week: 2
+- Current lesson: Week 2, Day 1
+- Current topic: Stack, heap, владение данными, move semantics
+- Current task: `training/trade-own` — перемещение `String` между функциями
+- Lesson file: [`lessons/week-02/day-01-ownership.md`](./lessons/week-02/day-01-ownership.md)
+- Lesson status: `IN_PROGRESS`
 - Last accepted lesson: Week 1, Day 5 (2026-12-09)
-- Next allowed lesson: Week 2, Day 1 (по запросу)
+- Next allowed lesson: Week 2, Day 2 (после `ACCEPTED` Дня 1)
 - Training started: yes (2026-11-26)
 
 > **Задание Дня 1 было выдано с нарушением §2.1 плана.**
@@ -43,8 +43,8 @@
 
 ## Active Assessment
 
-- Technical Assessment: 96/100 — принята (порог 85)
-- Learning Assessment: 84/100 — принята (порог 80)
+- Technical Assessment: — (занятие Week 2, Day 1 выдано, проверка не проводилась)
+- Learning Assessment: — (проверка не проводилась)
 
 Оценки выставляются только по факту выполненной проверки. Отсутствие значения
 означает, что проверка ещё не запускалась, а не нулевой балл.
@@ -1918,6 +1918,7 @@ edition = "2024"
 | 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | yes (2026-12-04) |
 | 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | ACCEPTED | yes (2026-12-05) |
 | 01-05  | `lesson/01-05-functions` | `f35f254` | ACCEPTED | yes (2026-12-09) |
+| 02-01  | `lesson/02-01-ownership` | — | IN_PROGRESS | no |
 
 ## Session Log
 
@@ -1958,9 +1959,12 @@ edition = "2024"
 | 2026-12-09 | Technical Assessment Дня 5, попытка 2 | 96/100 — техника принята, `LEARNING_REVIEW` |
 | 2026-12-09 | Learning Assessment Дня 5 | 84/100 — `ACCEPTED` |
 | 2026-12-09 | Слияние Дня 5 в `main` | `671a5cf`, CI: 4 job'а зелёные |
+| 2026-12-10 | Выдано Week 2, Day 1 | Ветка `lesson/02-01-ownership`, статус `IN_PROGRESS` |
 
 ## Next Action
 
-Неделя 1 завершена полностью (5 из 5 занятий приняты). Следующее занятие —
-Week 2, Day 1: Stack, Heap, владение данными, move semantics. Выдаётся только по
-запросу курсанта.
+Выдано Week 2, Day 1: stack, heap, владение и move semantics
+([файл задания](./lessons/week-02/day-01-ownership.md)). Курсант выполняет
+`training/trade-own` и отвечает на вопросы этапов A–D в файле задания.
+Проверка — по команде `Проведи полную проверку`. Следующее занятие, Week 2,
+Day 2 (`Copy` и `Clone`), не выдаётся до `ACCEPTED`.
