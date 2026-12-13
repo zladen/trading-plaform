@@ -2167,7 +2167,7 @@ edition = "2024"
 | 01-03  | `lesson/01-03-types` | `44b0a2e` | ACCEPTED | yes (2026-12-04) |
 | 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | ACCEPTED | yes (2026-12-05) |
 | 01-05  | `lesson/01-05-functions` | `f35f254` | ACCEPTED | yes (2026-12-09) |
-| 02-01  | `lesson/02-01-ownership` | `907a7ad` | ACCEPTED | pending |
+| 02-01  | `lesson/02-01-ownership` | `39bd607` | ACCEPTED | yes (2026-12-13) |
 
 ## Session Log
 
@@ -2218,7 +2218,8 @@ edition = "2024"
 ## Next Action
 
 Week 2, Day 1 принят: техника 100/100, знания 90/100 (пересдача после 74/100).
-Ветка `lesson/02-01-ownership` слита в `main` (`--no-ff`), CI проверен.
+Ветка `lesson/02-01-ownership` слита в `main` коммитом `39bd607`,
+CI зелёный по всем 4 job'ам, ветка удалена.
 
 Следующее занятие — Week 2, Day 2 (`Copy` и `Clone`). Не выдаётся без явного
 запроса курсанта.
