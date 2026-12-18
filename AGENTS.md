@@ -428,6 +428,8 @@ Required reading before any learning-related action:
   thresholds and transition rules.
 - `docs/development/RUST_LEARNING_PROGRESS.md` — the authoritative record of the
   current position, scores and history.
+- `docs/development/RUST_LEARNING_VIDEOS.md` — verified video materials by week
+  and topic, plus videos on the learning methods used by the program.
 
 These documents are binding instructions, not suggestions. Do not duplicate their
 content here; read them.
