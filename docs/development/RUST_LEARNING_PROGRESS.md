@@ -14,13 +14,13 @@
 
 - Program: 12 weeks × 5 days = 60 lessons
 - Current week: 2
-- Current lesson: Week 2, Day 1
-- Current topic: Stack, heap, владение данными, move semantics
-- Current task: `training/trade-own` — перемещение `String` между функциями
-- Lesson file: [`lessons/week-02/day-01-ownership.md`](./lessons/week-02/day-01-ownership.md)
-- Lesson status: `ACCEPTED`
+- Current lesson: Week 2, Day 2
+- Current topic: `Copy` и `Clone`: неявное копирование и явное дублирование
+- Current task: `training/trade-copy` — сравнение `Copy`-типов и `String` с `.clone()`
+- Lesson file: [`lessons/week-02/day-02-copy-clone.md`](./lessons/week-02/day-02-copy-clone.md)
+- Lesson status: `IN_PROGRESS`
 - Last accepted lesson: Week 2, Day 1 (2026-12-13)
-- Next allowed lesson: Week 2, Day 2 (`Copy` и `Clone`) — выдаётся по запросу
+- Next allowed lesson: Week 2, Day 3 (`&T` и `&mut T`) — после `ACCEPTED` Дня 2
 - Training started: yes (2026-11-26)
 
 > **Задание Дня 1 было выдано с нарушением §2.1 плана.**
@@ -43,9 +43,8 @@
 
 ## Active Assessment
 
-- Technical Assessment Week 2 Day 1: **100/100** — принята
-- Learning Assessment Week 2 Day 1: **90/100** (пересдача; попытка 1 — 74/100) —
-  принята, занятие `ACCEPTED`
+- Technical Assessment: — (занятие Week 2, Day 2 выдано, проверка не проводилась)
+- Learning Assessment: — (проверка не проводилась)
 
 Оценки выставляются только по факту выполненной проверки. Отсутствие значения
 означает, что проверка ещё не запускалась, а не нулевой балл.
@@ -2195,6 +2194,7 @@ edition = "2024"
 | 01-04  | `lesson/01-04-control-flow` | `fd0f9fb` | ACCEPTED | yes (2026-12-05) |
 | 01-05  | `lesson/01-05-functions` | `f35f254` | ACCEPTED | yes (2026-12-09) |
 | 02-01  | `lesson/02-01-ownership` | `39bd607` | ACCEPTED | yes (2026-12-13) |
+| 02-02  | `lesson/02-02-copy-clone` | — | IN_PROGRESS | no |
 
 ## Session Log
 
@@ -2242,17 +2242,17 @@ edition = "2024"
 | 2026-12-13 | Learning Assessment Week 2 Day 1 | 74/100 — `LEARNING_REWORK`: перемещение ≠ уничтожение, `let` в цикле, переполнение, пропущен `u8 as i8`. Пересдача П1–П4 в файле задания |
 | 2026-12-13 | Пересдача знаний Week 2 Day 1 | 90/100 — все четыре пункта зачтены, занятие `ACCEPTED` |
 | 2026-12-18 | Пересмотр программы обучения | Внедрены методы обучения (§2.2 плана), каталог проверенных видео `RUST_LEARNING_VIDEOS.md` (172 ссылки проверены через oEmbed), разделы `Spaced Review` и `Error Log`; рубрика Learning Assessment приведена к этапам A–D (4 × 25). Коммит `4297993`, CI зелёный по всем 4 job'ам |
+| 2026-12-21 | Выдано Week 2, Day 2 | Ветка `lesson/02-02-copy-clone`, статус `IN_PROGRESS`; разминка Р1–Р3 закрывает просроченные повторения 02-01, 01-05, 01-04 |
 
 ## Next Action
 
-Week 2, Day 1 принят: техника 100/100, знания 90/100 (пересдача после 74/100).
-Ветка `lesson/02-01-ownership` слита в `main` коммитом `39bd607`,
-CI зелёный по всем 4 job'ам, ветка удалена.
+Выдано Week 2, Day 2: `Copy` и `Clone`
+([файл задания](./lessons/week-02/day-02-copy-clone.md)). Курсант выполняет
+`training/trade-copy`, отвечает на вопросы разминки, этапов A–D в файле
+задания и заполняет самообъяснение. Проверка — по команде
+`Проведи полную проверку`. Следующее занятие, Week 2, Day 3 (`&T` и `&mut T`),
+не выдаётся до `ACCEPTED`.
 
-Следующее занятие — Week 2, Day 2 (`Copy` и `Clone`). Не выдаётся без явного
-запроса курсанта.
-
-Перед выдачей следующего занятия проверь `Spaced Review`: сроки повторения
-всех шести принятых занятий уже наступили. Просроченные темы закрываются
-вопросами разминки в начале занятия либо отдельной сессией по команде
-`Повтори тему`.
+Разминка Дня 2 (Р1–Р3) покрывает просроченные темы `Spaced Review` 02-01,
+01-05 и 01-04. Темы 01-01, 01-02 и 01-03 остаются в `Spaced Review` и
+закрываются разминкой следующих занятий или командой `Повтори тему`.
